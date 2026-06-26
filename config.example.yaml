@@ -1,0 +1,59 @@
+# ───────────────────────────────────────────────────────────────────────────
+#  Shorts Autopilot — channel config
+#  Copy this file to `channel.yaml` and edit it. `channel.yaml` is gitignored.
+#  EVERYTHING the engine does is driven by this one file.
+# ───────────────────────────────────────────────────────────────────────────
+
+channel:
+  name: "My Channel"            # your YouTube channel name (for your reference)
+  niche: "tech"                 # free-text label for what your channel is about
+  # keywords = what "your content" IS. The engine searches these to find fresh
+  # source videos to clip. Be specific. 3–8 keywords works well.
+  keywords:
+    - "AI news"
+    - "new gadgets 2026"
+    - "tech explained"
+  language: "en"
+  region: "US"
+
+discovery:
+  # provider decides WHAT to clip:
+  #   youtube_trending — search your keywords, take the most-viewed RECENT uploads.
+  #                      Works for ANY niche: tech, gaming, music, news, comedy…
+  #   sports           — fixture-driven: clip the match that just finished, its
+  #                      star player, reactions, and previews (configure sports: below)
+  #   seeds            — only clip from the explicit topics you list in seeds:
+  provider: "youtube_trending"
+  lookback_days: 12             # only consider source uploads newer than this many days
+  per_topic: 6                  # how many candidates to inspect per topic
+  min_source_sec: 120           # ignore sources shorter than this…
+  max_source_sec: 900           # …or longer (keeps download + transcribe fast & cheap)
+
+  # used only when provider: sports
+  sports:
+    leagues: ["World Cup", "Champions League", "Premier League"]
+    stars:                      # optional hints — team -> marquee player name
+      Argentina: "Messi"
+      Portugal: "Ronaldo"
+      France: "Mbappe"
+
+  # used only when provider: seeds
+  seeds:
+    - "iPhone 18 review"
+    - "best laptop 2026"
+
+clips:
+  pipeline: "auto"              # auto | highlights | talking
+                                #   highlights = goals / big visual moments (footage)
+                                #   talking    = strong quotes from interviews/podcasts
+                                #   auto       = choose per topic
+  max_per_source: 6             # max clips to cut from a single source video
+  music_bed: ""                 # optional path to a background-music .mp3
+
+post:
+  mode: "auto"                  # auto = upload to YouTube · manual = only write files
+  privacy: "private"            # private | unlisted | public   (DEFAULT: private)
+  title_suffix: "#Shorts"
+  base_hashtags: ["#Shorts"]    # always-on tags; more are auto-derived from each title
+  pin_comment: "What do you think? 👇"
+  category_id: "24"             # 24 Entertainment · 17 Sports · 20 Gaming · 10 Music · 25 News · 28 Tech

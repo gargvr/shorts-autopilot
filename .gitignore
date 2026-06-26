@@ -1,0 +1,41 @@
+# ── secrets & per-channel config — NEVER commit ─────────────────────────────
+.env
+.env.*
+!.env.example
+channel.yaml
+channel.yml
+config.yaml
+config.json
+
+# YouTube OAuth token — grants posting access to YOUR channel
+clips_auto/.yt_token.json
+*token*.json
+credentials/
+
+# ── runtime output: clips, post text, dedupe ledger, downloads ──────────────
+clips_auto/runs/
+clips_auto/state/
+output/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.part
+*.ytdl
+
+# ── python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ── os / editor ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp
+*.log
