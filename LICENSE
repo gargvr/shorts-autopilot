@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-
-NOTE ON USE. This software downloads, transforms, and can re-upload third-party
-video. The MIT grant above covers THIS CODE only — it grants no rights to any
-video, audio, music, or other content you process with it. You are solely
-responsible for complying with the YouTube Terms of Service, copyright law, and
-the rights of content owners in your jurisdiction. See docs/LEGAL.md.
