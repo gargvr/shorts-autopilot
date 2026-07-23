@@ -2,6 +2,9 @@
 
 Point it at a niche. It finds fresh long-form videos, cuts the strongest moments into vertical Shorts, burns kinetic captions, and uploads them to your YouTube channel — on a schedule, by itself.
 
+<!-- DEMO GIF goes here before launch (15–25s): channel.yaml → terminal run → 9:16 captioned output → private YouTube upload.
+     Record it, save as docs/demo.gif, then replace this comment with:  ![Shorts Autopilot demo](docs/demo.gif) -->
+
 One config file describes your channel. One command runs an hour of work. Put that command on an hourly schedule (cron, Task Scheduler, or a **Claude Cowork** scheduled task) and the channel runs without you.
 
 ```
@@ -31,12 +34,26 @@ The result lands in `clips_auto/runs/<timestamp>/`: finished `clip_NN.mp4` files
 
 ---
 
+## Why this and not a hosted clipper?
+
+| | Shorts Autopilot | Hosted clip SaaS |
+|---|---|---|
+| Runs in your environment | Yes | Usually no |
+| Scriptable and schedulable | Yes | Varies |
+| Extensible discovery providers | Yes | Usually closed |
+| Setup required | Python + API keys | Account signup |
+| Upload default | Private | Varies |
+
+---
+
 ## Quickstart
+
+> **Use it on content you own or are licensed to use.** The MIT license covers the code, not the media you process with it — see [docs/LEGAL.md](docs/LEGAL.md).
 
 Requires **Python 3.10+**. ffmpeg is bundled (via `imageio-ffmpeg`) — you don't need a system install.
 
 ```bash
-git clone https://github.com/<you>/shorts-autopilot.git
+git clone https://github.com/gargvr/shorts-autopilot.git
 cd shorts-autopilot
 pip install -r requirements.txt
 
@@ -168,6 +185,28 @@ Use it responsibly: clip sources you own or have permission to use, prefer Creat
 
 ---
 
+## Roadmap
+
+Near-term direction — see [open issues](https://github.com/gargvr/shorts-autopilot/issues) for what's in motion:
+
+- Local-first transcription as the default path (`faster-whisper`), keeping OpenAI as an option
+- More discovery providers (RSS/podcast feeds, channel watchlists)
+- Caption style presets configurable from `channel.yaml`
+- A test suite around the ledgers and pipeline stages
+- Export profiles for TikTok / Reels
+
+---
+
+## Contributing
+
+Bug reports, provider ideas, and PRs are welcome — this project is young and small, scoped contributions land fast.
+
+- Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup and guidelines
+- Grab a **[good first issue](https://github.com/gargvr/shorts-autopilot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)**
+- Ask questions or show what you built in **[Discussions](https://github.com/gargvr/shorts-autopilot/discussions)**
+
+---
+
 ## License
 
-[MIT](LICENSE) © 2026 HelioCoach. No warranty. You are responsible for how you use it.
+[MIT](LICENSE) © 2026 Himanshu Garg. No warranty. You are responsible for how you use it.
