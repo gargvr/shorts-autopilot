@@ -63,7 +63,7 @@ def _chunks(words: list[Word], n: int) -> list[list[Word]]:
     return out
 
 
-def _build_ass(words: list[Word], width: int, height: int) -> str:
+def _build_ass(words: list[Word], width: int, height: int, *, font: str = FONT, font_size: int = FONT_SIZE, margin_v: int = MARGIN_V) -> str:
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -73,7 +73,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{FONT_SIZE},{PRIMARY},{PRIMARY},{OUTLINE},&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,120,120,{MARGIN_V},1
+Style: Cap,{font},{font_size},{PRIMARY},{PRIMARY},{OUTLINE},&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,120,120,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -107,6 +107,7 @@ def add_captions_ff(
     *,
     width: int = 1080,
     height: int = 1920,
+    cfg: dict | None = None,
 ) -> Path:
     """Burn kinetic karaoke captions onto a 9:16 clip. Returns out_path."""
     clip_video = Path(clip_video)
@@ -114,7 +115,16 @@ def add_captions_ff(
     work = out_path.parent
     work.mkdir(parents=True, exist_ok=True)
     ass_path = work / f"{out_path.stem}.ass"
-    ass_path.write_text(_build_ass(words, width, height), encoding="utf-8")
+    cap = (cfg or {}).get("captions", {})
+    ass_path.write_text(
+        _build_ass(
+            words, width, height,
+            font=cap.get("font", FONT),
+            font_size=cap.get("font_size", FONT_SIZE),
+            margin_v=cap.get("margin_v", MARGIN_V),
+        ),
+        encoding="utf-8",
+    )
 
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     # Run with cwd = work so we can reference the .ass by basename and dodge
