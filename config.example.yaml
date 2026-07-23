@@ -57,3 +57,8 @@ post:
   base_hashtags: ["#Shorts"]    # always-on tags; more are auto-derived from each title
   pin_comment: "What do you think? 👇"
   category_id: "24"             # 24 Entertainment · 17 Sports · 20 Gaming · 10 Music · 25 News · 28 Tech
+
+captions:
+  font:      "DejaVu Sans"   # any font libass can find on your system
+  font_size: 78
+  margin_v:  560             # pixels from the bottom; raise this to clear chyrons

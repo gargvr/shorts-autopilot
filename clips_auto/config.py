@@ -43,6 +43,11 @@ DEFAULTS: dict = {
         "max_per_source": 6,
         "music_bed": "",
     },
+    "captions": {
+        "font":      "DejaVu Sans",
+        "font_size": 78,
+        "margin_v":  560,
+    },
     "post": {
         "mode": "auto",                   # auto (upload) | manual (write files only)
         "privacy": "private",             # private | unlisted | public
