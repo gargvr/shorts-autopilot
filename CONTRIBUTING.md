@@ -13,6 +13,12 @@ python clips_auto/plan.py --explain   # offline smoke test, no API keys needed
 
 If `--explain` prints a config summary and topic plan, your environment works. Full-pipeline work needs the keys described in [docs/SETUP.md](docs/SETUP.md).
 
+Run the test suite with:
+
+```bash
+python -m pytest
+```
+
 ## Where things live
 
 - `clips_auto/plan.py` — the orchestrator; start reading here
